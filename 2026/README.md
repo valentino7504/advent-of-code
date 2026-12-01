@@ -13,9 +13,9 @@ Each day resides in its own directory with a relatively consistent layout:
 
 ### Running Solutions
 
-Run from any day directory:
-
 #### Go
+
+Run from within the day directory:
 
 ```bash
 # Run with actual puzzle input
@@ -27,6 +27,20 @@ go run . -test
 go run . -t
 ```
 
+#### Python
+
+Run as a module from the repository root:
+
+```bash
+# Run with actual puzzle input
+python3 -m day_01.main
+
+# Run with test/sample input
+python3 -m day_01.main -test
+# or shorthand
+python3 -m day_01.main -t
+```
+
 ## Days
 
-- [Day 1: Solution](./day-1/main.go)
+- [Day 1: Solution](./day_01/main.go)
