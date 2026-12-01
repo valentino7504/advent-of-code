@@ -187,3 +187,6 @@ go.work.sum
 # env file
 .env
 
+# puzzle inputs
+input*.txt
+*.input
