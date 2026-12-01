@@ -190,3 +190,4 @@ go.work.sum
 # puzzle inputs
 input*.txt
 *.input
+test*.txt
