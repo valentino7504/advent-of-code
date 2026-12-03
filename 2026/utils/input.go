@@ -27,11 +27,6 @@ func ResolveInputFilename() string {
 	return "input.txt"
 }
 
-// ReadInput reads lines from the resolved input file (test.txt or input.txt based on -test/-t flags).
-func ReadInput() ([]string, error) {
-	return ReadFile(ResolveInputFilename())
-}
-
 // ReadFile reads all lines from a given file path.
 func ReadFile(filename string) ([]string, error) {
 	content, err := os.ReadFile(filename)
@@ -45,4 +40,9 @@ func ReadFile(filename string) ([]string, error) {
 	}
 
 	return strings.Split(trimmed, "\n"), nil
+}
+
+// ReadInput reads lines from the resolved input file (test.txt or input.txt based on -test/-t flags).
+func ReadInput() ([]string, error) {
+	return ReadFile(ResolveInputFilename())
 }
