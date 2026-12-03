@@ -1,4 +1,9 @@
-// solution for part 2 - logic within assumes that waypoints are always unique
+// solution for part 2 - logic within assumes that waypoints are always unique.
+// instead of input order, the count of each colour matters. this is because repeating the
+// current colour is a full lap, which is the max possible move so
+// grouping all items of the same letter together is the ideal way. Then jump
+// to the furthest remaining colour which is basically the sequence reversed after
+// index 0 - because you always start on r and the best jump for r is another r
 package main
 
 func countChars(program string) map[rune]int {

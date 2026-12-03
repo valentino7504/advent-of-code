@@ -1,3 +1,10 @@
+// part 1 solution
+// sequence is a circle of 6 positions and getting the distance is simply understanding
+// the distance between each pair of letters in the program measured forward
+// in the roygbv circle. a round trip is 6 instead of 0 btw (as stipulated). also added
+// a map containing the already calculated individual combo distances to avoid repeating
+// the same calculation. it is also lazily calculated based on whether that combo has
+// been encountered or not
 package main
 
 import (
