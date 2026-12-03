@@ -1,0 +1,60 @@
+package main
+
+import (
+	"fmt"
+	"unicode/utf8"
+)
+
+func validateProgram(sequence string, program string) error {
+	charMap := generateCharacterIdxMap(sequence)
+	for _, char := range program {
+		if _, ok := charMap[char]; !ok {
+			return fmt.Errorf("character %q is not in the sequence", char)
+		}
+	}
+	return nil
+}
+
+func calculateDistance(
+	charIndexes map[rune]int,
+	str string,
+	currentLetter rune,
+	targetLetter rune,
+) int {
+	n := utf8.RuneCountInString(str)
+	currentIdx := charIndexes[currentLetter]
+	targetIdx := charIndexes[targetLetter]
+	if targetIdx > currentIdx {
+		return targetIdx - currentIdx
+	}
+	return targetIdx - (currentIdx - n)
+}
+
+// assumes a string with unique characters
+func generateCharacterIdxMap(sequence string) map[rune]int {
+	char_idxs := make(map[rune]int)
+	for idx, char := range []rune(sequence) {
+		char_idxs[char] = idx
+	}
+	return char_idxs
+}
+
+func calculateTotalDistance(sequence string, program string) int {
+	charMap := generateCharacterIdxMap(sequence)
+	distanceMap := make(map[[2]rune]int)
+	totalDistance := 0
+
+	runes := []rune(sequence)
+	currentChar := runes[0]
+	for _, nextChar := range program {
+		runeCombo := [2]rune{currentChar, nextChar}
+		distance, ok := distanceMap[runeCombo]
+		if !ok {
+			distance = calculateDistance(charMap, sequence, currentChar, nextChar)
+			distanceMap[runeCombo] = distance
+		}
+		totalDistance += distance
+		currentChar = nextChar
+	}
+	return totalDistance
+}
