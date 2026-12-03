@@ -9,7 +9,7 @@ func countChars(program string) map[rune]int {
 	return charCounts
 }
 
-func correctOrder(sequence string) []rune {
+func furthestFirstOrder(sequence string) []rune {
 	order := []rune(sequence)
 	lo, hi := 1, len(order)-1
 	for lo < hi {
@@ -21,7 +21,7 @@ func correctOrder(sequence string) []rune {
 }
 
 func arrangedDistance(sequence string, program string) int {
-	order := correctOrder(sequence)
+	order := furthestFirstOrder(sequence)
 	counts := countChars(program)
 	n := len(sequence) // can simply use wrap around logic since kinds of waypoints are unique
 	charIndexes := generateCharacterIdxMap(sequence)
