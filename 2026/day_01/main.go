@@ -10,10 +10,7 @@ import (
 )
 
 func main() {
-	input, err := utils.ReadInput()
-	if err != nil {
-		log.Fatal("unable to read file input")
-	}
+	input := utils.ReadInput()
 	counts := make(map[string]int)
 	for _, val := range input {
 		// Go automatically assigns nil value for a data type in maps so no need to check

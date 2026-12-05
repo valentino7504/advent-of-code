@@ -3,6 +3,7 @@ package utils
 import (
 	"flag"
 	"fmt"
+	"log"
 	"os"
 	"strings"
 )
@@ -43,6 +44,10 @@ func ReadFile(filename string) ([]string, error) {
 }
 
 // ReadInput reads lines from the resolved input file (test.txt or input.txt based on -test/-t flags).
-func ReadInput() ([]string, error) {
-	return ReadFile(ResolveInputFilename())
+func ReadInput() []string {
+	input, err := ReadFile(ResolveInputFilename())
+	if err != nil {
+		log.Fatal("unable to read input")
+	}
+	return input
 }
