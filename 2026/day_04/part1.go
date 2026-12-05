@@ -17,23 +17,13 @@ func isValidLength(barcode string, length int) bool {
 		noChunks += 1
 	}
 	for i := range noChunks {
-		var chunk1 string
 		s1 := i * length
-		e1 := (i * length) + length
-		if e1 > len(barcode) {
-			chunk1 = barcode[s1:]
-		} else {
-			chunk1 = barcode[s1:e1]
-		}
+		e1 := min(s1+length, n)
+		chunk1 := barcode[s1:e1]
 		for j := i + 1; j < noChunks; j++ {
-			var chunk2 string
 			s2 := j * length
-			e2 := (j * length) + length
-			if e2 > len(barcode) {
-				chunk2 = barcode[s2:]
-			} else {
-				chunk2 = barcode[s2:e2]
-			}
+			e2 := min(s2+length, n)
+			chunk2 := barcode[s2:e2]
 			if !isCompatible(chunk1, chunk2) {
 				return false
 			}
