@@ -4,20 +4,19 @@ func sumLessThanFiveDigits(microwave string) int {
 	buttons := extractButtons(microwave)
 	reachable := make(map[int]bool)
 
-	prevArray := []int{0}
+	queue := []int{0}
+	reachable[0] = true
 
-	for len(prevArray) > 0 {
-		newArray := make([]int, 0)
-		for _, prevRes := range prevArray {
-			for _, btn := range buttons {
-				newVal := press(btn, prevRes)
-				if !reachable[newVal] && newVal <= 9999 {
-					reachable[newVal] = true
-					newArray = append(newArray, newVal)
-				}
+	for len(queue) > 0 {
+		cur := queue[0]
+		for _, btn := range buttons {
+			newVal := press(btn, cur)
+			if !reachable[newVal] && newVal <= 9999 {
+				reachable[newVal] = true
+				queue = append(queue, newVal)
 			}
 		}
-		prevArray = newArray
+		queue = queue[1:]
 	}
 
 	total := 0
