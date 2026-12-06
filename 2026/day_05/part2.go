@@ -1,5 +1,12 @@
 package main
 
+import (
+	"maps"
+	"slices"
+
+	"aoc2026/utils"
+)
+
 func sumLessThanFiveDigits(microwave string) int {
 	buttons := extractButtons(microwave)
 	reachable := make(map[int]bool)
@@ -19,9 +26,5 @@ func sumLessThanFiveDigits(microwave string) int {
 		queue = queue[1:]
 	}
 
-	total := 0
-	for val := range reachable {
-		total += val
-	}
-	return total
+	return utils.Sum(slices.Collect(maps.Keys(reachable)))
 }

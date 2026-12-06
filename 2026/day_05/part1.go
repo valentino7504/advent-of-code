@@ -2,8 +2,12 @@ package main
 
 import (
 	"fmt"
+	"maps"
+	"slices"
 	"strconv"
 	"strings"
+
+	"aoc2026/utils"
 )
 
 type ButtonType int
@@ -21,14 +25,6 @@ const (
 type Button struct {
 	kind ButtonType
 	a, b int
-}
-
-func mustAtoi(s string) int {
-	a, err := strconv.Atoi(s)
-	if err != nil {
-		panic(err)
-	}
-	return a
 }
 
 func appendDigit(screen int, digit int) int {
@@ -52,12 +48,12 @@ func replaceDigit(screen int, oldDigit int, newDigit int) int {
 		strconv.Itoa(oldDigit),
 		strconv.Itoa(newDigit),
 	)
-	intValue := mustAtoi(replacedVal)
+	intValue := utils.MustAtoi(replacedVal)
 	return intValue
 }
 
 func octal(screen int) int {
-	intValue := mustAtoi(fmt.Sprintf("%o", screen))
+	intValue := utils.MustAtoi(fmt.Sprintf("%o", screen))
 	return intValue
 }
 
@@ -77,17 +73,17 @@ func extractButtons(microwave string) []Button {
 			btn = Button{kind: Bksp}
 		} else if strings.Contains(btnStr, "->") {
 			digits := strings.Split(btnStr, "->")
-			a := mustAtoi(digits[0])
-			b := mustAtoi(digits[1])
+			a := utils.MustAtoi(digits[0])
+			b := utils.MustAtoi(digits[1])
 			btn = Button{kind: Replace, a: a, b: b}
 		} else if strings.HasPrefix(btnStr, "*") {
-			a := mustAtoi(btnStr[1:])
+			a := utils.MustAtoi(btnStr[1:])
 			btn = Button{kind: Multiply, a: a}
 		} else if strings.HasPrefix(btnStr, "/") {
-			a := mustAtoi(btnStr[1:])
+			a := utils.MustAtoi(btnStr[1:])
 			btn = Button{kind: Divide, a: a}
 		} else {
-			a := mustAtoi(btnStr)
+			a := utils.MustAtoi(btnStr)
 			btn = Button{kind: Append, a: a}
 		}
 		btnList = append(btnList, btn)
@@ -160,9 +156,5 @@ func sumReachableVariable(microwave string, maxPresses int) int {
 		prevArray = newArray
 	}
 
-	total := 0
-	for val := range reachable {
-		total += val
-	}
-	return total
+	return utils.Sum(slices.Collect(maps.Keys(reachable)))
 }

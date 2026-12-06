@@ -3,8 +3,6 @@ package main
 import (
 	"container/heap"
 	"fmt"
-	"log"
-	"strconv"
 
 	"aoc2026/utils"
 )
@@ -21,16 +19,9 @@ func main() {
 	mulMax := 1
 	mulMin := 1
 	for range 3 {
-		maxVal, err := strconv.Atoi(heap.Pop(maxHeap).(kv).key)
-		if err != nil {
-			log.Fatal("unable to parse value into integer for max heap")
-		}
-		mulMax *= maxVal
-		minVal, err := strconv.Atoi(heap.Pop(minHeap).(kv).key)
-		if err != nil {
-			log.Fatal("unable to parse value into integer for min heap")
-		}
-		mulMin *= minVal
+		mulMax *= utils.MustAtoi(heap.Pop(maxHeap).(kv).key)
+
+		mulMin *= utils.MustAtoi(heap.Pop(minHeap).(kv).key)
 	}
 	fmt.Println("Part 1 Result:", mulMax)
 	fmt.Println("Part 2 Result:", mulMin)

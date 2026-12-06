@@ -2,7 +2,6 @@ package main
 
 import (
 	"fmt"
-	"log"
 
 	"aoc2026/utils"
 )
@@ -15,7 +14,7 @@ func main() {
 
 	err := validateProgram(SEQUENCE_STR, program)
 	if err != nil {
-		log.Fatal(err)
+		panic(err)
 	}
 
 	partOneDistance := calculateTotalDistance(SEQUENCE_STR, program)
