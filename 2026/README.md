@@ -43,4 +43,8 @@ python3 -m day_01.main -t
 
 ## Days
 
-- [Day 1: Solution](./day_01/main.go)
+- [Day 1: Solution](./day_01)
+- [Day 2: Solution](./day_02)
+- [Day 3: Solution](./day_03)
+- [Day 4: Solution](./day_04)
+- [Day 5: Solution](./day_05)
